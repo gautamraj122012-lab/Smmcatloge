@@ -395,6 +395,7 @@ import {
             try {
                 const app = initializeApp(firebaseConfig);
                 db = getFirestore(app);
+                auth = getAuth(app);
                 isCloudReady = true;
                 setCloudStatus("Live Sync Active", true);
 
