@@ -574,40 +574,57 @@ import {
             renderGallery();
         };
 
-        window.handleOwnerButton = () => {
-            if (isOwner) {
-                isOwner = false;
-                isManageMode = false;
-                document.getElementById("owner-toolbar").classList.add("hidden");
-                document.getElementById("edit-rate-btn").classList.add("hidden");
-                document.getElementById("owner-icon").className = "fa-solid fa-lock";
-                applyLanguage();
-                showToast("Logged out to Customer View");
-            } else {
-                document.getElementById("login-error").classList.add("hidden");
-                document.getElementById("pin-input").value = "";
-                document.getElementById("login-modal").classList.remove("hidden");
-            }
-        };
+window.handleOwnerButton = () => {
+    if (auth.currentUser) {
+        signOut(auth).catch(error => {
+            console.error("Logout failed:", error);
+            showToast("Logout failed. Please try again.");
+        });
+    } else {
+        document.getElementById("login-error").classList.add("hidden");
+        document.getElementById("owner-email").value = "";
+        document.getElementById("pin-input").value = "";
+        document.getElementById("login-modal").classList.remove("hidden");
+    }
+};
 
-        window.closeLoginModal = () => {
-            document.getElementById("login-modal").classList.add("hidden");
-        };
+window.closeLoginModal = () => {
+    document.getElementById("login-modal").classList.add("hidden");
+};
 
-        window.verifyPin = () => {
-            const entered = document.getElementById("pin-input").value.trim();
-            if (btoa(entered) === OWNER_PIN_HASH) {
-                isOwner = true;
-                document.getElementById("login-modal").classList.add("hidden");
-                document.getElementById("owner-toolbar").classList.remove("hidden");
-                document.getElementById("edit-rate-btn").classList.remove("hidden");
-                document.getElementById("owner-icon").className = "fa-solid fa-lock-open";
-                applyLanguage();
-                showToast("Owner Mode Unlocked!");
-            } else {
-                document.getElementById("login-error").classList.remove("hidden");
-            }
-        };
+window.verifyPin = async () => {
+    const email = document.getElementById("owner-email").value.trim();
+    const password = document.getElementById("pin-input").value;
+    const errorBox = document.getElementById("login-error");
+
+    errorBox.classList.add("hidden");
+
+    if (!email || !password) {
+        errorBox.textContent = "Enter your email and password.";
+        errorBox.classList.remove("hidden");
+        return;
+    }
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById("login-modal").classList.add("hidden");
+    } catch (error) {
+        console.error("Login failed:", error.code);
+        errorBox.textContent = "Login failed. Check your details and try again.";
+        errorBox.classList.remove("hidden");
+    }
+};
+
+onAuthStateChanged(auth, (user) => {
+    isOwner = !!user;
+
+    document.getElementById("owner-toolbar").classList.toggle("hidden", !isOwner);
+    document.getElementById("edit-rate-btn").classList.toggle("hidden", !isOwner);
+    document.getElementById("owner-icon").className =
+        isOwner ? "fa-solid fa-lock-open" : "fa-solid fa-lock";
+
+    applyLanguage();
+});
 
         window.toggleManageMode = () => {
             isManageMode = !isManageMode;
