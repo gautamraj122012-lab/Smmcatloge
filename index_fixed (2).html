@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Maruthamalai Jewels Works</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Tamil -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+            background-color: #faf8f5;
+            color: #1f2937;
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #b8860b 0%, #d4af37 50%, #996515 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(184, 134, 11, 0.12), 0 8px 10px -6px rgba(0, 0, 0, 0.08);
+        }
+        .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+    </style>
+    
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#b8860b">
+    
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-amber-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Shop Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full gold-gradient flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-gem text-lg"></i>
+                </div>
+                <div>
+                    <div class="brand">
+  <img src="./icons/icon-192.png"
+       alt="SMM Logo"
+       class="brand-logo">
+  <h1 id="shop-name">Sri Maruthamalai Jewels Works</h1>
+                    </div>
+                    <p id="shop-tagline" class="text-xs text-amber-700 font-medium">
+                        Pure 916 Hallmark Gold Jewellery
+                    </p>
+                </div>
+            </div>
+
+            <!-- Action Controls -->
+            <div class="flex items-center gap-2">
+                <!-- Language Toggle -->
+                <button id="lang-btn" onclick="toggleLanguage()" class="px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs sm:text-sm font-semibold transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-language"></i>
+                    <span>தமிழ்</span>
+                </button>
+
+                <!-- Owner Login / Logout Button -->
+                <button id="owner-btn" onclick="handleOwnerButton()" class="px-3 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 shadow-sm">
+                    <i id="owner-icon" class="fa-solid fa-lock"></i>
+                    <span id="owner-btn-text">Owner</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Gold Rate Banner -->
+    <section class="bg-gradient-to-r from-amber-900 via-amber-800 to-amber-900 text-amber-50 shadow-inner">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-4 sm:gap-6">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-400 animate-pulse"></span>
+                    <span id="rate-title" class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-amber-200">
+                        Today's Gold Rate
+                    </span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
+                    <span id="label-22k" class="text-xs text-amber-200 font-medium">22K (1g):</span>
+                    <span id="display-rate-22k" class="text-sm sm:text-base font-extrabold text-white">₹7,250</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
+                    <span id="label-24k" class="text-xs text-amber-200 font-medium">24K (1g):</span>
+                    <span id="display-rate-24k" class="text-sm sm:text-base font-extrabold text-white">₹7,910</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-lg border border-white/15">
+                    <span id="label-silver" class="text-xs text-amber-200 font-medium">Silver (1g):</span>
+                    <span id="display-rate-silver" class="text-sm sm:text-base font-extrabold text-white">₹98</span>
+                </div>
+            </div>
+
+            <!-- Owner-only Edit Rate button -->
+            <button id="edit-rate-btn" onclick="openRateModal()" class="hidden px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-amber-950 text-xs font-bold transition shadow">
+                <i class="fa-solid fa-pen-to-square mr-1"></i>
+                <span id="edit-rate-text">Edit Rate</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- Owner Controls Bar (Hidden in Customer View) -->
+    <div id="owner-toolbar" class="hidden bg-amber-100 border-b border-amber-300">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-amber-900 text-xs sm:text-sm font-bold">
+                <i class="fa-solid fa-shield-halved text-amber-700"></i>
+                <span id="owner-mode-banner">Owner Mode Active — Changes sync live to all customers</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="openAddModal()" class="px-3.5 py-2 rounded-xl gold-gradient text-white text-xs sm:text-sm font-bold shadow hover:opacity-95 transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i>
+                    <span id="add-btn-text">Add Jewellery</span>
+                </button>
+                <button id="manage-btn" onclick="toggleManageMode()" class="px-3.5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm font-bold shadow transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-trash"></i>
+                    <span id="manage-btn-text">Delete Mode</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+        <!-- Category Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+            <div id="category-filters" class="flex flex-wrap gap-2">
+                <!-- Populated dynamically -->
+            </div>
+            <div id="cloud-status" class="text-xs font-medium text-gray-500 flex items-center gap-1.5">
+                <i class="fa-solid fa-cloud text-amber-600"></i>
+                <span id="cloud-status-text">Connecting...</span>
+            </div>
+        </div>
+
+        <!-- Jewellery Gallery Grid -->
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated dynamically -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-16 bg-white rounded-2xl border border-amber-100">
+            <i class="fa-solid fa-gem text-4xl text-amber-300 mb-3"></i>
+            <p id="empty-text" class="text-gray-500 font-medium">No jewellery items found in this category.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 mt-10">
+        <div class="max-w-6xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+                <h2 class="text-amber-400 font-bold text-lg">Sri Maruthamalai Jewels Works</h2>
+                <p class="text-xs text-gray-400 mt-1" id="footer-sub">Quality Craftsmanship &bull; Trusted Gold Jewellery</p>
+            </div>
+            <a href="https://wa.me/919865739322" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-green-600 hover:bg-green-500 text-white text-sm font-bold flex items-center gap-2 shadow-lg transition">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>+91 98657 39322</span>
+            </a>
+        </div>
+    </footer>
+
+    <!-- Modal: Owner PIN Login -->
+    <div id="login-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-amber-100">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-900 flex items-center gap-2">
+                    <i class="fa-solid fa-lock text-amber-600"></i>
+                    <span id="login-title">Owner Login</span>
+                </h3>
+                <button onclick="closeLoginModal()" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+            </div>
+            <p id="login-desc" class="text-xs text-gray-500 mb-4">Enter your owner email and password to manage daily rates and jewellery photos.</p>
+            <input type="email" id="owner-email"
+placeholder="Owner Email"
+class="w-full px-4 py-3 rounded-xl border mb-3">
+
+<input type="password" id="pin-input"
+placeholder="Owner Password"
+class="w-full px-4 py-3 rounded-xl border">
+            <div id="login-error" class="hidden text-xs text-red-600 font-semibold text-center mb-3">Email or password is incorrect. Please try again.</div>
+            <button onclick="verifyPin()" class="w-full py-3 rounded-xl gold-gradient text-white font-bold shadow hover:opacity-95 transition">
+                Unlock Owner Mode
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal: Update Gold Rates -->
+    <div id="rate-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-amber-100">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-900">Update Today's Rates</h3>
+                <button onclick="closeRateModal()" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+            </div>
+            <div class="space-y-3 mb-5">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">22K Gold (₹ per gram)</label>
+                    <input type="number" id="input-rate-22k" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-amber-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">24K Gold (₹ per gram)</label>
+                    <input type="number" id="input-rate-24k" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-amber-500 outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Silver (₹ per gram)</label>
+                    <input type="number" id="input-rate-silver" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-amber-500 outline-none">
+                </div>
+            </div>
+            <button onclick="saveRates()" class="w-full py-3 rounded-xl gold-gradient text-white font-bold shadow hover:opacity-95 transition">
+                Save & Sync Live
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal: Add Jewellery -->
+    <div id="add-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-amber-100 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between mb-4">
+                <h3 class="text-lg font-bold text-gray-900">Add New Jewellery</h3>
+                <button onclick="closeAddModal()" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
+            </div>
+            <form id="add-form" onsubmit="handleAddItem(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Item Name</label>
+                    <input type="text" id="item-name" required placeholder="e.g., Traditional Gold Necklace" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-amber-500 outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Category</label>
+                        <select id="item-category" class="w-full px-3 py-2.5 rounded-xl border border-gray-300 focus:border-amber-500 outline-none bg-white">
+                            <option value="Necklaces">Necklaces</option>
+                            <option value="Bangles">Bangles</option>
+                            <option value="Rings">Rings</option>
+                            <option value="Earrings">Earrings</option>
+                            <option value="Chains">Chains</option>
+                            <option value="Bridal">Bridal</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-600 mb-1">Weight (grams)</label>
+                        <input type="text" id="item-weight" required placeholder="e.g., 16g" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-amber-500 outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-gray-600 mb-1">Upload Photo (auto-compressed for fast loading)</label>
+                    <input type="file" id="item-photo" accept="image/*" required class="w-full text-xs text-gray-600 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-amber-100 file:text-amber-900 file:font-semibold hover:file:bg-amber-200">
+                </div>
+                <button type="submit" id="save-item-btn" class="w-full py-3 rounded-xl gold-gradient text-white font-bold shadow hover:opacity-95 transition">
+                    Upload & Publish Live
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-gray-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-green-400"></i>
+        <span id="toast-msg">Saved!</span>
+    </div>
+
+    <!-- Main App Script + Firebase Live Sync -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getFirestore, doc, setDoc, onSnapshot, collection, addDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+        // Your Firebase Configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyARw0ZyYgsfmy_ZjdgGZFc1MRZSkpbjoQ",
+            authDomain: "sri-maruthamalai-jewels.firebaseapp.com",
+            projectId: "sri-maruthamalai-jewels",
+            storageBucket: "sri-maruthamalai-jewels.firebasestorage.app",
+            messagingSenderId: "673340343624",
+            appId: "1:673340343624:web:834024ec787ee1b66e9f7d",
+            measurementId: "G-9WLRLMMEVP"
+        };
+
+        // App Constants
+        const WHATSAPP_NUMBER = "919865739322";
+         // Base64 encoded so PIN isn't plain text
+
+        // Default Items (shown before cloud items are added)
+        const DEFAULT_ITEMS = [
+            {
+                id: "default-1",
+                name: "Temple Lakshmi Necklace",
+                category: "Necklaces",
+                weight: "32g",
+                image: "https://placehold.co/600x450/fef3c7/92400e?text=Temple+Lakshmi+Necklace"
+            },
+            {
+                id: "default-2",
+                name: "Antique Bridal Bangles",
+                category: "Bangles",
+                weight: "24g",
+                image: "https://placehold.co/600x450/fef3c7/92400e?text=Antique+Bridal+Bangles"
+            },
+            {
+                id: "default-3",
+                name: "Classic 916 Gold Chain",
+                category: "Chains",
+                weight: "16g",
+                image: "https://placehold.co/600x450/fef3c7/92400e?text=Classic+916+Gold+Chain"
+            }
+        ];
+
+        // Translations
+        const I18N = {
+            en: {
+                shopName: "Sri Maruthamalai Jewels Works",
+                tagline: "Pure 916 Hallmark Gold Jewellery",
+                langBtn: "தமிழ்",
+                owner: "Owner",
+                logout: "Logout",
+                rateTitle: "Today's Gold Rate",
+                k22: "22K (1g):",
+                k24: "24K (1g):",
+                silver: "Silver (1g):",
+                editRate: "Edit Rate",
+                ownerBanner: "Owner Mode Active — Changes sync live to all customers",
+                addBtn: "Add Jewellery",
+                deleteMode: "Delete Mode",
+                doneDeleting: "Done Deleting",
+                all: "All",
+                enquire: "Enquire on WhatsApp",
+                empty: "No jewellery items found in this category.",
+                footerSub: "Quality Craftsmanship • Trusted Gold Jewellery",
+                categories: ["All", "Necklaces", "Bangles", "Rings", "Earrings", "Chains", "Bridal"]
+            },
+            ta: {
+                shopName: "ஸ்ரீ மருதமலை ஜுவல்ஸ் ஒர்க்ஸ்",
+                tagline: "தூய 916 ஹால்மார்க் தங்க நகைகள்",
+                langBtn: "English",
+                owner: "உரிமையாளர்",
+                logout: "வெளியேறு",
+                rateTitle: "இன்றைய தங்க விலை",
+                k22: "22K (1கி):",
+                k24: "24K (1கி):",
+                silver: "வெள்ளி (1கி):",
+                editRate: "விலை மாற்ற",
+                ownerBanner: "உரிமையாளர் முறை — மாற்றங்கள் அனைத்து வாடிக்கையாளர்களுக்கும் உடனே தெரியும்",
+                addBtn: "நகை சேர்க்க",
+                deleteMode: "நீக்குதல் முறை",
+                doneDeleting: "முடிந்தது",
+                all: "அனைத்தும்",
+                enquire: "வாட்ஸ்அப்பில் கேட்க",
+                empty: "இந்த பிரிவில் நகைகள் எதுவும் இல்லை.",
+                footerSub: "தரமான வேலைப்பாடு • நம்பகமான தங்க நகைகள்",
+                categories: ["All", "Necklaces", "Bangles", "Rings", "Earrings", "Chains", "Bridal"]
+            }
+        };
+
+        // App State
+        let db = null;
+        let auth = null;
+        let isCloudReady = false;
+        let isOwner = false;
+        let isManageMode = false;
+        let currentLang = "en";
+        let currentCategory = "All";
+        let items = [...DEFAULT_ITEMS];
+        let rates = { k22: "7,250", k24: "7,910", silver: "98" };
+
+        // Toast Helper
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toast-msg").textContent = msg;
+            toast.classList.remove("hidden");
+            setTimeout(() => toast.classList.add("hidden"), 3000);
+        }
+
+        // Update Cloud Status Badge
+        function setCloudStatus(text, ok = true) {
+            const el = document.getElementById("cloud-status-text");
+            if (el) {
+                el.textContent = text;
+                el.className = ok ? "text-green-700 font-semibold" : "text-amber-700";
+            }
+        }
+
+        // Initialize Firebase Cloud Sync safely
+        function initCloudSync() {
+            try {
+                const app = initializeApp(firebaseConfig);
+                db = getFirestore(app);
+                auth = getAuth(app);
+
+                // Watch Firebase login state only after Auth has been initialized.
+                onAuthStateChanged(auth, (user) => {
+                    isOwner = !!user;
+                    if (!isOwner) isManageMode = false;
+
+                    document.getElementById("owner-toolbar").classList.toggle("hidden", !isOwner);
+                    document.getElementById("edit-rate-btn").classList.toggle("hidden", !isOwner);
+                    document.getElementById("owner-icon").className =
+                        isOwner ? "fa-solid fa-lock-open" : "fa-solid fa-lock";
+
+                    applyLanguage();
+                }, (error) => {
+                    console.error("Firebase Auth state error:", error);
+                    setCloudStatus("Authentication error", false);
+                });
+
+                isCloudReady = true;
+                setCloudStatus("Live Sync Active", true);
+
+                // Listen to Live Rates
+                onSnapshot(doc(db, "settings", "rates"), (snap) => {
+                    if (snap.exists()) {
+                        rates = snap.data();
+                        updateRatesDisplay();
+                    }
+                }, (err) => {
+                    console.warn("Rates sync warning:", err);
+                    setCloudStatus("Offline Mode (Local)", false);
+                });
+
+                // Listen to Live Jewellery Gallery
+                onSnapshot(collection(db, "jewellery"), (snapshot) => {
+                    const cloudItems = [];
+                    snapshot.forEach((d) => {
+                        cloudItems.push({ id: d.id, ...d.data() });
+                    });
+                    // Sort newest first
+                    cloudItems.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    items = cloudItems.length > 0 ? cloudItems : [...DEFAULT_ITEMS];
+                    renderGallery();
+                }, (err) => {
+                    console.warn("Gallery sync warning:", err);
+                    setCloudStatus("Offline Mode (Local)", false);
+                });
+            } catch (e) {
+                console.warn("Firebase unavailable in preview:", e);
+                isCloudReady = false;
+                setCloudStatus("Preview Mode", false);
+            }
+        }
+
+        // Format Currency
+        function formatINR(val) {
+            const num = String(val).replace(/[^0-9]/g, "");
+            return num ? "₹" + Number(num).toLocaleString("en-IN") : "₹" + val;
+        }
+
+        // Update Rates UI
+        function updateRatesDisplay() {
+            document.getElementById("display-rate-22k").textContent = formatINR(rates.k22);
+            document.getElementById("display-rate-24k").textContent = formatINR(rates.k24);
+            document.getElementById("display-rate-silver").textContent = formatINR(rates.silver);
+        }
+
+        // Apply Translations
+        function applyLanguage() {
+            const t = I18N[currentLang];
+            document.getElementById("shop-name").textContent = t.shopName;
+            document.getElementById("shop-tagline").textContent = t.tagline;
+            document.getElementById("lang-btn").querySelector("span").textContent = t.langBtn;
+            document.getElementById("owner-btn-text").textContent = isOwner ? t.logout : t.owner;
+            document.getElementById("rate-title").textContent = t.rateTitle;
+            document.getElementById("label-22k").textContent = t.k22;
+            document.getElementById("label-24k").textContent = t.k24;
+            document.getElementById("label-silver").textContent = t.silver;
+            document.getElementById("edit-rate-text").textContent = t.editRate;
+            document.getElementById("owner-mode-banner").textContent = t.ownerBanner;
+            document.getElementById("add-btn-text").textContent = t.addBtn;
+            document.getElementById("manage-btn-text").textContent = isManageMode ? t.doneDeleting : t.deleteMode;
+            document.getElementById("empty-text").textContent = t.empty;
+            document.getElementById("footer-sub").textContent = t.footerSub;
+            renderCategories();
+            renderGallery();
+        }
+
+        // Render Category Filter Buttons
+        function renderCategories() {
+            const container = document.getElementById("category-filters");
+            const cats = I18N[currentLang].categories;
+            container.innerHTML = cats.map(cat => {
+                const active = currentCategory === cat;
+                const label = (cat === "All" && currentLang === "ta") ? "அனைத்தும்" : cat;
+                return `<button onclick="filterCategory('${cat}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition border ${
+                    active
+                        ? "bg-amber-800 text-white border-amber-800 shadow-sm"
+                        : "bg-white text-gray-700 border-amber-200 hover:bg-amber-50"
+                }">${label}</button>`;
+            }).join("");
+        }
+
+        // Render Gallery Cards
+        function renderGallery() {
+            const grid = document.getElementById("gallery-grid");
+            const empty = document.getElementById("empty-state");
+            const t = I18N[currentLang];
+
+            const filtered = currentCategory === "All"
+                ? items
+                : items.filter(i => i.category === currentCategory);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                empty.classList.remove("hidden");
+                return;
+            }
+            empty.classList.add("hidden");
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-amber-100 card-shadow flex flex-col relative group">
+                    ${isOwner && isManageMode ? `
+                        <button onclick="deleteItem('${item.id}')" class="absolute top-3 right-3 z-10 bg-red-600 hover:bg-red-700 text-white w-9 h-9 rounded-full shadow-lg flex items-center justify-center transition">
+                            <i class="fa-solid fa-trash text-sm"></i>
+                        </button>
+                    ` : ""}
+                    <div class="aspect-[4/3] bg-amber-50 overflow-hidden">
+                        <img src="${item.image}" alt="${item.name}" loading="lazy"
+                             onerror="this.src='https://placehold.co/600x450/fef3c7/92400e?text=Gold+Jewellery'"
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">${item.category}</span>
+                                <span class="text-xs font-bold text-gray-700"><i class="fa-solid fa-weight-hanging text-amber-600 mr-1"></i>${item.weight}</span>
+                            </div>
+                            <h3 class="text-base font-bold text-gray-900 mt-1">${item.name}</h3>
+                        </div>
+                        <button onclick="enquireOnWhatsApp('${encodeURIComponent(item.name)}', '${encodeURIComponent(item.weight)}')"
+                                class="w-full py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white text-sm font-bold flex items-center justify-center gap-2 transition shadow-sm">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            <span>${t.enquire}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        // Compress Image before uploading to Firestore (keeps documents small & fast)
+        function compressImage(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        const canvas = document.createElement("canvas");
+                        const maxW = 800;
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > maxW) {
+                            h = Math.round((h * maxW) / w);
+                            w = maxW;
+                        }
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/jpeg", 0.72));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Expose functions globally for HTML onclick handlers
+        window.toggleLanguage = () => {
+            currentLang = currentLang === "en" ? "ta" : "en";
+            applyLanguage();
+        };
+
+        window.filterCategory = (cat) => {
+            currentCategory = cat;
+            renderCategories();
+            renderGallery();
+        };
+
+window.handleOwnerButton = () => {
+    if (auth.currentUser) {
+        signOut(auth).catch(error => {
+            console.error("Logout failed:", error);
+            showToast("Logout failed. Please try again.");
+        });
+    } else {
+        document.getElementById("login-error").classList.add("hidden");
+        document.getElementById("owner-email").value = "";
+        document.getElementById("pin-input").value = "";
+        document.getElementById("login-modal").classList.remove("hidden");
+    }
+};
+
+window.closeLoginModal = () => {
+    document.getElementById("login-modal").classList.add("hidden");
+};
+
+window.verifyPin = async () => {
+    const email = document.getElementById("owner-email").value.trim();
+    const password = document.getElementById("pin-input").value;
+    const errorBox = document.getElementById("login-error");
+
+    errorBox.classList.add("hidden");
+
+    if (!email || !password) {
+        errorBox.textContent = "Enter your email and password.";
+        errorBox.classList.remove("hidden");
+        return;
+    }
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+        document.getElementById("login-modal").classList.add("hidden");
+    } catch (error) {
+        console.error("Login failed:", error.code, error.message);
+        const messages = {
+            "auth/invalid-email": "Enter a valid owner email address.",
+            "auth/user-not-found": "No Firebase account was found for this email.",
+            "auth/wrong-password": "Incorrect password. Please try again.",
+            "auth/invalid-credential": "Email or password is incorrect.",
+            "auth/too-many-requests": "Too many attempts. Please wait and try again.",
+            "auth/network-request-failed": "Network problem. Check your internet connection."
+        };
+        errorBox.textContent = messages[error.code] || "Login failed. Please check the email, password and Firebase settings.";
+        errorBox.classList.remove("hidden");
+    }
+};
+
+
+        window.toggleManageMode = () => {
+            isManageMode = !isManageMode;
+            applyLanguage();
+        };
+
+        window.openRateModal = () => {
+            document.getElementById("input-rate-22k").value = String(rates.k22).replace(/[^0-9]/g, "");
+            document.getElementById("input-rate-24k").value = String(rates.k24).replace(/[^0-9]/g, "");
+            document.getElementById("input-rate-silver").value = String(rates.silver).replace(/[^0-9]/g, "");
+            document.getElementById("rate-modal").classList.remove("hidden");
+        };
+
+        window.closeRateModal = () => {
+            document.getElementById("rate-modal").classList.add("hidden");
+        };
+
+        window.saveRates = async () => {
+            const newRates = {
+                k22: document.getElementById("input-rate-22k").value || "7250",
+                k24: document.getElementById("input-rate-24k").value || "7910",
+                silver: document.getElementById("input-rate-silver").value || "98",
+                updatedAt: Date.now()
+            };
+            rates = newRates;
+            updateRatesDisplay();
+            closeRateModal();
+
+            if (isCloudReady && db) {
+                try {
+                    await setDoc(doc(db, "settings", "rates"), newRates);
+                    showToast("Rates synced live for all customers!");
+                } catch (e) {
+                    console.error("Rate save error:", e);
+                    showToast("Saved locally (check Firebase rules)");
+                }
+            } else {
+                showToast("Rates updated locally!");
+            }
+        };
+
+        window.openAddModal = () => {
+            document.getElementById("add-form").reset();
+            document.getElementById("add-modal").classList.remove("hidden");
+        };
+
+        window.closeAddModal = () => {
+            document.getElementById("add-modal").classList.add("hidden");
+        };
+
+        window.handleAddItem = async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById("save-item-btn");
+            btn.disabled = true;
+            btn.textContent = "Uploading...";
+
+            try {
+                const name = document.getElementById("item-name").value.trim();
+                const category = document.getElementById("item-category").value;
+                const weight = document.getElementById("item-weight").value.trim();
+                const photoFile = document.getElementById("item-photo").files[0];
+
+                const compressedDataUrl = await compressImage(photoFile);
+                const newItem = {
+                    name,
+                    category,
+                    weight,
+                    image: compressedDataUrl,
+                    createdAt: Date.now()
+                };
+
+                if (isCloudReady && db) {
+                    await addDoc(collection(db, "jewellery"), newItem);
+                    showToast("Jewellery published live for all customers!");
+                } else {
+                    items.unshift({ id: "local-" + Date.now(), ...newItem });
+                    renderGallery();
+                    showToast("Added locally!");
+                }
+                closeAddModal();
+            } catch (err) {
+                console.error("Add item error:", err);
+                showToast("Error uploading photo. Try a smaller image.");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Upload & Publish Live";
+            }
+        };
+
+        window.deleteItem = async (id) => {
+            if (!id) return;
+            if (isCloudReady && db && !id.startsWith("default-") && !id.startsWith("local-")) {
+                try {
+                    await deleteDoc(doc(db, "jewellery", id));
+                    showToast("Item deleted for all customers!");
+                } catch (err) {
+                    console.error("Delete error:", err);
+                    showToast("Error deleting item.");
+                }
+            } else {
+                items = items.filter(i => i.id !== id);
+                renderGallery();
+                showToast("Item removed!");
+            }
+        };
+
+        window.enquireOnWhatsApp = (encName, encWeight) => {
+            const name = decodeURIComponent(encName);
+            const weight = decodeURIComponent(encWeight);
+            const msg = `Hello Sri Maruthamalai Jewels Works, I am interested in "${name}" (${weight}). Please share the price and details.`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+        };
+
+        // Start App safely
+        function init() {
+            updateRatesDisplay();
+            applyLanguage();
+            initCloudSync();
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", init);
+        } else {
+            init();
+        }
+    </script>
+    
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
+</script>
+
+</body>
+</html>
