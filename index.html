@@ -173,29 +173,69 @@
         </div>
     </footer>
 
-    <!-- Modal: Owner Email/Password Login -->
-    <div id="login-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-amber-100">
-            <div class="flex items-center justify-between mb-4">
-                <h3 class="text-lg font-bold text-gray-900 flex items-center gap-2">
-                    <i class="fa-solid fa-lock text-amber-600"></i>
-                    <span id="login-title">Owner Login</span>
-                </h3>
-                <button onclick="closeLoginModal()" class="text-gray-400 hover:text-gray-600 text-xl">&times;</button>
-            </div>
-            <p id="login-desc" class="text-xs text-gray-500 mb-4">Enter your owner email and password to manage daily rates and jewellery photos.</p>
-            <input type="email" id="owner-email"
-                   placeholder="Owner Email"
-                   class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-amber-500 outline-none mb-3">
-            <input type="password" id="pin-input"
-                   placeholder="Owner Password"
-                   class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-amber-500 outline-none mb-3">
-            <div id="login-error" class="hidden text-xs text-red-600 font-semibold text-center mb-3">Email or password is incorrect. Please try again.</div>
-            <button onclick="verifyPin()" class="w-full py-3 rounded-xl gold-gradient text-white font-bold shadow hover:opacity-95 transition">
-                Unlock Owner Mode
-            </button>
-        </div>
-    </div>
+    
+// Simple demonstration PIN login.
+// This is NOT secure for protecting a public website.
+
+let ownerPIN = "3535";
+let isOwner = false;
+
+function loginOwner() {
+  const pin = document.getElementById("ownerPin").value;
+
+  if (!/^\d{4}$/.test(pin)) {
+    document.getElementById("loginMessage").textContent =
+      "Enter exactly 4 digits.";
+    return;
+  }
+
+  if (pin === ownerPIN) {
+    isOwner = true;
+    document.getElementById("ownerLogin").hidden = true;
+    document.getElementById("changePinBox").hidden = false;
+
+    document.getElementById("loginMessage").textContent = "";
+    alert("Owner mode unlocked!");
+  } else {
+    document.getElementById("loginMessage").textContent =
+      "Incorrect PIN. Try again.";
+  }
+
+  document.getElementById("ownerPin").value = "";
+}
+
+function changeOwnerPin() {
+  if (!isOwner) return;
+
+  const oldPin = document.getElementById("oldPin").value;
+  const newPin = document.getElementById("newPin").value;
+  const confirmPin = document.getElementById("confirmPin").value;
+
+  const message = document.getElementById("changeMessage");
+
+  if (oldPin !== ownerPIN) {
+    message.textContent = "Current PIN is incorrect.";
+    return;
+  }
+
+  if (!/^\d{4}$/.test(newPin)) {
+    message.textContent = "New PIN must contain 4 digits.";
+    return;
+  }
+
+  if (newPin !== confirmPin) {
+    message.textContent = "PIN confirmation does not match.";
+    return;
+  }
+
+  ownerPIN = newPin;
+
+  message.textContent = "PIN changed for this page session!";
+  document.getElementById("oldPin").value = "";
+  document.getElementById("newPin").value = "";
+  document.getElementById("confirmPin").value = "";
+}
+
 
     <!-- Modal: Update Gold Rates -->
     <div id="rate-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
